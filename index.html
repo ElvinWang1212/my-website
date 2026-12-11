@@ -1,6 +1,655 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tianhe — Workshop Journal</title><link rel="stylesheet" href="style.css?v=20261023-2"></head><body><header><a class="brand" href="#"><span class="mark">t.</span>Tianhe's journal</a><nav><a href="#reflections">Reflections</a><a href="#beginning">Building this site</a><button class="button" id="manage">Manage journal ↗</button></nav></header><main><section class="hero"><div><div class="eyebrow">A PERSONAL LEARNING JOURNAL</div><h1>Learning by making.<br><em>Thinking by reflecting.</em></h1><p>A space for experiments, questions and discoveries from each workshop.<br>Making sense of everyday digital experiences through hands-on practice.</p><div class="hero-foot"><a href="#reflections">Explore the reflections ↓</a></div></div><div class="art" aria-label="Illustration of handwritten notes and code"><div class="grid"></div><div class="paper"><div class="small">Notes to self</div><b>Make.<br>Question.<br>Reflect.</b><span></span><span></span><span style="width:60%"></span></div><div class="orb"></div><div class="code">&lt;my learning journey&gt;<br> &nbsp; curiosity: always;<br> &nbsp; reflection: weekly;<br>&lt;/my learning journey&gt;</div><div class="art-caption">AN ONGOING EXPLORATION / 2026</div></div></section><section class="intro" id="beginning"><div><div class="eyebrow">00 / THE BEGINNING</div><h2 style="margin-top:10px">From HBuilder<br>to Vibe Coding</h2></div><div><p id="introText"></p><div class="gallery" id="introImages"></div></div><button class="button" id="editIntro">Read my approach ↗</button></section><section id="reflections"><div class="section-head"><div><div class="eyebrow">THE WEEKLY ARCHIVE</div><h2>A little more reflection, every week.</h2></div><span class="small muted" id="count"></span></div><div class="tools"><div class="filters" id="filters"></div><input class="search" id="search" type="search" aria-label="Search reflections" placeholder="Search title, topic or week…"></div><div class="list" id="list"></div></section><footer><span>TIANHE WANG © 2026</span><span>A work in progress. Just like learning.</span><a href="#">Back to top ↑</a></footer></main>
-<dialog id="editor"><form id="form"><div class="dialog-head"><h2 id="editorTitle">New workshop reflection</h2><button class="close" type="button" data-close>×</button></div><div class="fields"><label>Title<input name="title" required maxlength="160"></label><label>Category<input name="category" list="categories" required maxlength="40"><datalist id="categories"><option>Web Development</option><option>Web Scraping</option><option>Visual Analysis</option><option>Other</option></datalist></label><label>Week<input name="week" type="number" min="1" max="60" required></label><label>Date<input name="date" type="date" required></label></div><label>Practice: What did I do? What worked, and what was difficult?<textarea name="practice" required placeholder="Describe your actual workshop experience…"></textarea></label><label>Connections: How does this relate to readings and lecture ideas?<textarea name="theory" placeholder="Include authors, years and concepts, and explain how they inform your understanding."></textarea></label><label>Reflection: What did this reveal, and what would I change next time?<textarea name="reflection"></textarea></label><label>References / image credits<textarea name="references" style="min-height:60px"></textarea></label><label>Add images (multiple files, up to 8 MB each)<input id="images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label><div id="imagePreview" class="gallery"></div><p class="note">Edits are stored in this browser only. Export a backup after saving. Export the page and update GitHub Pages to share changes with your tutor.</p><div class="actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary" type="submit">Save entry</button></div></form></dialog>
-<dialog id="reader"><div class="dialog-head"><span class="eyebrow" id="readMeta"></span><button class="close" data-close aria-label="Close">×</button></div><h2 id="readTitle" style="font-family:Georgia;font-size:32px;font-weight:400"></h2><div id="readBody" class="reading"></div><div id="readImages" class="gallery"></div><div class="actions"><button class="button" id="editEntry">Edit</button><button class="button" id="deleteEntry">Delete</button></div></dialog>
-<dialog id="manager"><div class="dialog-head"><h2>Your learning journal</h2><button class="close" data-close>×</button></div><p class="note">Add your own reflection after each workshop. The three sample entries demonstrate the layout only; replace or remove them before submission.</p><div class="actions" style="justify-content:start"><button class="button primary" id="newEntry">＋ New reflection</button><button class="button" id="introManage">Edit site approach</button></div><hr style="border:0;border-top:1px solid var(--line);margin:25px 0"><p class="note">Browser edits do not sync across devices. Use JSON backups to restore your work. The exported index.html contains the current text and images; upload it alongside style.css and script.js to GitHub Pages.</p><div class="actions" style="justify-content:start"><button class="button" id="backup">Export JSON backup</button><button class="button" id="restore">Import backup</button><button class="button" id="export">Export updated index.html ↗</button></div><input hidden id="importFile" type="file" accept="application/json,.json"><p class="note">To publish updates, replace index.html in your my-website repository. Keep style.css and script.js in the same folder. Local edits do not change your published site.</p></dialog>
-<script id="initialData" type="application/json">{"intro":{"title":"From HBuilder to Vibe Coding","practice":"In my first year at university, I built websites in HBuilder through traditional coding. With the rapid development of AI, I now want to explore vibe coding: working with AI through natural-language prompts to develop this weekly workshop reflection website. This space will document my design choices, experiments and learning along the way.","theory":"","reflection":"","references":"","images":[]},"entries":[{"id":"demo1","title":"A website as a record of learning","category":"Web Development","week":1,"date":"2026-10-09","practice":"SAMPLE — Replace this with your own experience. Describe your workshop task, the choices you made and any challenges you encountered with HTML, CSS or website structure.","theory":"","reflection":"","references":"","images":[],"demo":true},{"id":"demo2","title":"Making web data visible","category":"Web Scraping","week":2,"date":"2026-10-16","practice":"SAMPLE — Add your actual scraping process, screenshots and difficulties. Consider what the tool made visible and what it left out.","theory":"","reflection":"","references":"","images":[],"demo":true},{"id":"demo3","title":"How images communicate meaning","category":"Visual Analysis","week":3,"date":"2026-10-23","practice":"SAMPLE — Document your actual visual analysis task and connect your observations to readings and class discussion.","theory":"","reflection":"","references":"","images":[],"demo":true}]}</script>
-<script src="script.js?v=20261023-2" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tianhe Wang | Workshop Journal</title>
+  <meta name="description" content="Tianhe Wang's personal workshop reflection journal on web, data, and visual culture.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="nav-bar">
+      <a class="brand" id="brandHomeLink" href="#top" aria-label="Tianhe Wang home">
+        <span class="brand-name">Tianhe Wang</span>
+      </a>
+      <button class="nav-manage-btn" id="openStudioBtn" type="button" data-author-only>Manage journal</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <div id="homeView">
+      <section class="hero" aria-labelledby="pageTitle">
+      <canvas class="prism-canvas" id="prismCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <h1 id="pageTitle">Workshop Journal</h1>
+        <p class="hero-lead">From HBuilder to Vibe Coding. Weekly experiments in web, data, and visual culture.</p>
+      </div>
+    </section>
+
+    <section class="archive-section" id="archive" aria-label="Workshop reflections">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter reflections by category"></div>
+          <label class="search-inline">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search" aria-label="Search reflections">
+          </label>
+        </div>
+
+        <div class="entries-grid" id="entriesGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">No reflections found</p>
+          <p class="empty-copy">Try another keyword, switch category, or write a new entry.</p>
+          <button class="btn-subtle" id="clearFiltersBtn" type="button">Reset filters</button>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section class="entry-page" id="entryView" hidden aria-labelledby="readerTitle">
+      <div class="container entry-container">
+        <div class="entry-topbar">
+          <button class="back-link" id="backToHomeBtn" type="button">&#8592; Back to reflections</button>
+          <div class="entry-topbar-actions" data-author-only>
+            <button class="btn-subtle" id="readerEditBtn" type="button">Edit</button>
+            <button class="btn-danger" id="readerDeleteBtn" type="button">Delete</button>
+          </div>
+        </div>
+
+        <header class="entry-header">
+          <p class="entry-meta" id="readerMeta"></p>
+          <h1 class="entry-title" id="readerTitle"></h1>
+        </header>
+
+        <div class="reader-sections" id="readerSections"></div>
+
+        <nav class="entry-pager" aria-label="Adjacent reflections">
+          <button class="pager-btn" id="prevEntryBtn" type="button">
+            <span class="pager-label">Previous</span>
+            <span class="pager-title" id="prevEntryTitle"></span>
+          </button>
+          <button class="pager-btn pager-btn-next" id="nextEntryBtn" type="button">
+            <span class="pager-label">Next</span>
+            <span class="pager-title" id="nextEntryTitle"></span>
+          </button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">Tianhe Wang, 2026</p>
+      <a class="footer-link" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Manage Journal Studio Modal -->
+  <dialog class="modal-dialog" id="studioDialog" aria-labelledby="studioTitle">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div>
+          <h2 id="studioTitle">Manage journal</h2>
+          <p class="modal-sub">Add reflections, back up locally, or export an updated index.html for GitHub Pages.</p>
+        </div>
+        <button class="close-btn" type="button" data-close="studioDialog" aria-label="Close studio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="studio-block">
+          <h3>Write</h3>
+          <p class="studio-desc">Create a new reflection. Public visitors on GitHub Pages only see a clean read-only site with all edit buttons hidden.</p>
+          <div class="studio-row">
+            <button class="btn-primary" id="studioNewBtn" type="button">New reflection</button>
+            <button class="btn-subtle" id="toggleVisitorPreviewBtn" type="button">Preview as visitor</button>
+          </div>
+        </div>
+
+        <div class="studio-block">
+          <h3>Backup and GitHub Pages export</h3>
+          <p class="studio-desc">Browser edits are stored locally in IndexedDB. Export JSON to move between devices, or export an updated index.html with all text and images embedded and upload it alongside style.css, script.js, and the assets folder.</p>
+          <div class="studio-row">
+            <button class="btn-primary" id="exportHtmlBtn" type="button">Export updated index.html</button>
+            <button class="btn-subtle" id="exportJsonBtn" type="button">Export JSON backup</button>
+            <label class="btn-subtle file-label">
+              Import JSON backup
+              <input id="importJsonInput" type="file" accept=".json,application/json" hidden>
+            </label>
+          </div>
+          <p class="studio-status" id="studioStats"></p>
+        </div>
+
+        <div class="studio-block">
+          <div class="studio-reset-row">
+            <p class="studio-desc">Reset back to the initial starter entries.</p>
+            <button class="text-danger" id="resetSamplesBtn" type="button">Reset starter notes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Editor Modal -->
+  <dialog class="modal-dialog modal-wide" id="editorDialog" aria-labelledby="editorTitle">
+    <form class="modal-shell" id="editorForm" novalidate>
+      <div class="modal-header">
+        <div>
+          <h2 id="editorTitle">New workshop reflection</h2>
+          <p class="modal-sub" id="editorSubtitle">Saved locally in this browser. Export index.html when ready to publish.</p>
+        </div>
+        <button class="close-btn" type="button" data-close="editorDialog" aria-label="Close editor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body editor-fields">
+        <div class="field">
+          <label for="fieldTitle">Title</label>
+          <input id="fieldTitle" name="title" type="text" maxlength="160" required placeholder="What did this week focus on?">
+        </div>
+
+        <div class="field-grid" id="metaFields">
+          <div class="field">
+            <label for="fieldWeek">Week (optional)</label>
+            <input id="fieldWeek" name="week" type="number" min="1" max="60" placeholder="1">
+          </div>
+          <div class="field">
+            <label for="fieldDate">Date</label>
+            <input id="fieldDate" name="date" type="date">
+          </div>
+        </div>
+
+        <div class="freeform-editor" id="freeformEditorWrap">
+          <div class="field-label-row">
+            <label>Content (write freely, paste screenshots, or drop images anywhere)</label>
+            <span class="word-count" id="editorWordCount">0 words</span>
+          </div>
+          <div class="block-canvas" id="blockCanvas"></div>
+          <div class="block-toolbar">
+            <button class="btn-subtle" id="addTextBlockBtn" type="button">+ Text</button>
+            <button class="btn-subtle" id="addHeadingBlockBtn" type="button">+ Heading</button>
+            <label class="btn-subtle file-label">
+              + Insert image
+              <input id="insertImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <p class="form-error" id="editorError" role="alert"></p>
+        <div class="modal-footer-actions">
+          <button class="btn-subtle" type="button" data-close="editorDialog">Cancel</button>
+          <button class="btn-primary" id="saveEntryBtn" type="submit">Save reflection</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Image Lightbox -->
+  <dialog class="lightbox-dialog" id="lightboxDialog" aria-label="Image preview">
+    <div class="lightbox-shell">
+      <button class="close-btn lightbox-close" type="button" data-close="lightboxDialog" aria-label="Close image preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="journal-seed" type="application/json">
+{
+  "seedVersion": 11,
+  "intro": {
+    "title": "From HBuilder to Vibe Coding",
+    "body": "In my first year at university, I built websites in HBuilder through traditional coding. With the rapid development of AI, I now want to explore vibe coding: working with AI through natural-language prompts to develop this weekly workshop reflection website. This space documents my design choices, experiments, and learning along the way."
+  },
+  "entries": [
+    {
+      "id": "week-02",
+      "title": "CampusPress, GitHub Pages, and Moving from HBuilder to \"Vibe Coding\"",
+      "week": 2,
+      "date": "",
+      "defaultCover": "assets/cover-wave.png",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This week's workshop walked through three practical ways to put a portfolio online: activating a WordPress-based site on the University of Leeds CampusPress platform, building a local webpage (`index.html` linked to an external CSS stylesheet), and publishing the code publicly through GitHub Pages. As the workshop handout itself notes, the session assumes no prior coding experience and is pitched at beginners. Because I took an elective in web front-end development in my first year of university and used to hand-code pages in HBuilder, the technical steps felt fairly straightforward to follow."
+        },
+        {
+          "type": "heading",
+          "text": "1. Looking Back at Hand-Coding vs. Workshop Tools"
+        },
+        {
+          "type": "text",
+          "text": "Back in that undergraduate elective, even a simple webpage took a lot of patience. I had to memorise individual HTML tags, keep track of closing brackets, adjust CSS layout rules line by line, and struggle through JavaScript, which felt far harder than basic markup and styling. Getting a page to look merely passable meant hours of trial and error in HBuilder.\n\nGoing through the Week 2 tasks again highlighted the trade-offs between the three tools we tried. CampusPress lets you launch a blog quickly with pre-built themes, yet as the workshop sheet points out, it restricts what you can customise. Writing local `index.html` and CSS files and deploying them from a GitHub repository's `main` branch onto GitHub Pages gives you full control over structure and styling, as well as access to open-source templates and version history."
+        },
+        {
+          "type": "heading",
+          "text": "2. From HBuilder to AI \"Vibe Coding\""
+        },
+        {
+          "type": "text",
+          "text": "What stood out most to me, though, was how different web creation feels today compared with my first year of university. With current AI coding tools — often called \"vibe coding\" — the barrier to turning an idea into a working page has dropped dramatically. Instead of typing every tag and property by hand, I can describe a layout in plain language, test it, and refine sections through short prompts. Even a quick prototype put together this way ends up cleaner and more polished than pages I used to spend ages hand-coding in HBuilder.\n\nThis directly challenged how I used to think about building things for the Internet. Previously, putting up a personal site felt largely like a technical hurdle: you needed to memorise syntax and wrestle with scripts before you could worry about anything else. Now that AI can draft functional HTML, CSS, and JavaScript in seconds, remembering syntax is no longer the main bottleneck."
+        },
+        {
+          "type": "heading",
+          "text": "3. Aesthetics, Usability, and Why Code Structure Still Matters"
+        },
+        {
+          "type": "text",
+          "text": "When technical execution becomes easy, **aesthetic judgement and usability** become what actually separates a forgettable page from a good one. Clear typography, comfortable spacing, sensible colour contrast, clean visual hierarchy, and making a portfolio effortless to read matter much more than showing off hand-typed boilerplate.\n\nAt the same time, Gillespie's (2014) chapter for this week helped me think more carefully about why understanding the underlying structure still matters. Gillespie (2014, p. 169) argues that we should not treat technical systems as purely neutral or abstract tools, because we need to unpack \"the warm human and institutional choices that lie behind these cold mechanisms\". Whether we pick a ready-made CampusPress theme or accept the first layout an AI assistant generates, someone else's design assumptions are already baked into that default output. He also warns later in the chapter how easily people slip into relying on automated systems without questioning how their results are produced (Gillespie, 2014, p. 192).\n\nHaving spent time hand-coding in HBuilder gives me a practical advantage here. Even when I use AI to speed up the build, I can still read the HTML and CSS files hosted on GitHub Pages, see why a margin breaks or why a page feels cluttered, and shape the layout deliberately instead of taking whatever template appears by default."
+        },
+        {
+          "type": "heading",
+          "text": "Reference"
+        },
+        {
+          "type": "references",
+          "items": [
+            {
+              "before": "Gillespie, T. 2014. The Relevance of Algorithms. In: Gillespie, T., Boczkowski, P.J. and Foot, K.A. eds. ",
+              "italic": "Media Technologies: Essays on Communication, Materiality, and Society",
+              "after": ". Cambridge, MA: MIT Press, pp. 167–193."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-03",
+      "title": "Scraping BBC iPlayer and Seeing Where Web Scraping Stops",
+      "week": 3,
+      "date": "",
+      "defaultCover": "assets/cover-lens.png",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "After looking at how webpages are built out of HTML and CSS in Week 2, this week's workshop moved to taking them apart to collect data. In class, we learnt the basics of web scraping using Chrome's `Inspect` tool, the `WebScraper.io` browser extension (setting up a sitemap, selecting page elements, previewing the extracted fields, and exporting to CSV), and a provided Python notebook on Google Colab targeting the BBC iPlayer homepage to pull programme titles and descriptions."
+        },
+        {
+          "type": "heading",
+          "text": "1. How Scraping Works in Practice: Simple in Theory, Fiddly in Execution"
+        },
+        {
+          "type": "text",
+          "text": "On paper, the idea behind web scraping is fairly straightforward. As Venturini and Rogers (2025) explain, a web browser reads HTML structure and CSS rules to assemble a page for human eyes, whereas a scraper does the reverse: it strips away the visual layout and pulls specific recurring pieces of content into a structured table.\n\nOnce I actually tried it on BBC iPlayer, though, it turned out to be more fiddly than difficult. On a real webpage, programme titles and descriptions do not sit cleanly in simple, top-level tags. They are tucked inside multiple layers of nested `<div>` containers with long, specific CSS class names. Using Chrome's `Inspect` panel helped me locate where each title and summary lived in the HTML tree, yet clicking the wrong level in a browser selector easily grabs stray navigation text or misses half the cards in a row. Getting the selector right meant going back and forth between the visual page, the code inspector, and the preview window until the output looked clean.\n\nSeeing how tightly scraping depends on code structure also changed how I look at websites. A webpage is not a flat picture or an open spreadsheet; it is a modular template built for display, and a scraper can only grab whatever the underlying markup explicitly separates and labels."
+        },
+        {
+          "type": "heading",
+          "text": "2. Why So Few Everyday Sites Are Actually Scrapable"
+        },
+        {
+          "type": "text",
+          "text": "The biggest surprise of the session was realising how narrow the pool of easily scrapable websites is once you step outside classroom examples. BBC iPlayer works well for learning because its public catalogue uses relatively steady, accessible page templates, much like the other UK broadcaster sites listed on the workshop sheet.\n\nWhen we thought about platforms we actually use every day — for example, Xiaohongshu (RedNote) — standard scraping tools quickly hit a wall. Commercial social media platforms are not built to let outsiders harvest their feeds. They load content dynamically with JavaScript, put posts behind mandatory logins, use changing or opaque class names, and enforce aggressive anti-scraping defences. Trying to scrape a platform like Xiaohongshu with automated requests does not just return broken HTML; it risks triggering security checks or having your account suspended or banned.\n\nThis matches what Venturini and Rogers (2025) describe as the legal and technical barriers of scraping. Most platforms prohibit automated collection in their Terms of Use and reinforce those rules in code, turning data collection into an uneven \"cat-and-mouse game\" rather than a one-click download. Because of that, easy point-and-click extensions often fail on modern mobile-first platforms, leaving researchers dependent on whatever limited access platforms choose to grant — or stuck with websites that happen to remain open.\n\nBeyond technical blocks, the workshop handout also pointed out a methodological gap: a scraper only collects what is written in the HTML and CSS. It captures titles, links, or text snippets, while leaving out visual atmosphere, audio, and human interpretation. At the same time, wrestling with BBC iPlayer's HTML structure did confirm one point Venturini and Rogers (2025) borrow from Marres and Weltevrede (2013, cited in Venturini and Rogers, 2025): having to inspect a site's code forces you to notice how its interface is organised, what sits on the surface, and what is kept behind logins or dynamic scripts."
+        },
+        {
+          "type": "heading",
+          "text": "3. Ethical Questions Behind \"Publicly Visible\" Pages"
+        },
+        {
+          "type": "text",
+          "text": "Even on sites where scraping is technically possible, being able to see something in a browser does not mean it is ethically open for collection. Scraping programme titles and descriptions from BBC iPlayer feels relatively low-risk because it is an institutional public broadcast catalogue intended to be browsed and indexed openly.\n\nPulling posts from a social platform like Xiaohongshu or personal discussion threads is a very different matter. Venturini and Rogers (2025) draw on Nissenbaum's idea of \"contextual privacy\" (2011, cited in Venturini and Rogers, 2025) to stress that online users share content with very different expectations of who will see it and how far it will travel. A broadcaster's TV listing and an ordinary user's personal post do not carry the same expectation of reuse. They also note that simply deleting usernames is often not enough when working with scraped online posts, because verbatim quotes indexed by search engines can still be pasted back into a search bar to trace the original author. That made it clear why ethical decisions in web scraping have to start before choosing a target page, not after exporting a CSV file.\n\nOverall, Week 3 showed me both sides of web scraping: it is a practical way to see how websites are assembled beneath the surface, yet technical walls, account risks, and privacy boundaries mean that very few everyday platforms can — or should — be scraped casually."
+        },
+        {
+          "type": "heading",
+          "text": "Reference"
+        },
+        {
+          "type": "references",
+          "items": [
+            {
+              "before": "Venturini, T. and Rogers, R. 2025. Chapter 6: Scraping Documents and Interfaces. In: ",
+              "italic": "Digital Methods: A Short Introduction",
+              "after": ". Cambridge: Polity Press."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-04",
+      "title": "Imagining, Collecting, and Coding Data on AI Translation",
+      "week": 4,
+      "date": "",
+      "defaultCover": "assets/cover-wave.png",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This week's workshop moved from scraping existing web pages to designing a small numerical dataset from scratch ahead of next week's data visualisation session. Our group picked Scenario 1, acting as a student advisory board helping a UK Faculty of Arts and Humanities understand how students use generative AI in their studies.\n\nWe started with two rough ideas: AI translation and misunderstanding, and the boundaries of acceptable AI use in academic work. After narrowing these down, our group settled on one research question: *\"How do Arts and Humanities students perceive the boundary between their own original work and AI-generated content?\"* Following the workshop rules, we could not run surveys or interviews, so we had to work with secondary online data and turn text into numbers across at least five group variables."
+        },
+        {
+          "type": "heading",
+          "text": "1. Designing My Variable and Five-Category Codebook"
+        },
+        {
+          "type": "text",
+          "text": "Inside the group, teammates split up different areas of student AI use, such as proofreading and polishing. I took responsibility for **AI translation**. At first, I drafted a category called \"AI-assisted Translation and Rewriting\", then quickly saw that it overlapped with teammates who were already covering AI polishing. I revised my scheme to focus strictly on what is being translated and why, building a five-category codebook for one nominal variable (`AI Translation Use`):"
+        },
+        {
+          "type": "table",
+          "align": ["center", "left", "left"],
+          "headers": ["Numeric Code", "Category", "Coding Rule"],
+          "rows": [
+            ["1", "Terminology Translation", "Individual words, specialised terms, or academic concepts rather than entire texts."],
+            ["2", "Academic Literature Translation", "AI-assisted translation of foreign-language articles, scholarly papers, historical sources, or other academic reading materials."],
+            ["3", "Original Work Translation", "A student first develops the text or core ideas independently, then uses AI or machine translation to convert it into another language (coded separately from pure proofreading)."],
+            ["4", "AI-generated Content Translation", "AI produces the initial content, after which a person or tool translates it into another language (distinguishing proposed plans from confirmed use)."],
+            ["5", "Course Material Translation", "Lectures, slides, course textbooks, or instructional content, including real-time lecture translation."]
+          ],
+          "caption": "Table 1. Five-category codebook for the `AI Translation Use` variable, taken from the codebook sheet of [Week4_AI_Translation_Dataset.xlsx](data/Week4_AI_Translation_Dataset.xlsx)."
+        },
+        {
+          "type": "text",
+          "text": "Even changing that one overlapping category made Gitelman and Jackson's (2013, p. 3) point about \"raw data\" feel very real. Categories do not just sit on Reddit waiting to be collected; we shape them around group divisions and practical decisions before any counting begins. Crawford (2021, p. 121) makes a similar point when she writes that classifying and naming data is \"fundamentally an act of world-making and containment\".\n\nI also noticed a structural hiccup halfway through. Codes 1 to 5 are five values inside one variable, not five separate variables. The workshop requirement for five numerical variables only works once our group merges everyone's variables into a shared table. Splitting topics by person meant each teammate collected separate posts for their own topic, rather than every member coding the same pool of posts across five shared columns. Keeping my dataset clean as one clearly defined variable helped avoid mixing those up."
+        },
+        {
+          "type": "heading",
+          "text": "2. Collecting and Coding 29 Candidate Posts from Reddit"
+        },
+        {
+          "type": "text",
+          "text": "I searched Reddit for posts discussing student use of AI translation, expanding an initial set of 11 posts into 29 exploratory candidate entries (using AI assistance to help organise the paraphrased English summaries and table formatting). Each row records one Reddit post. I read the title and post body together without counting them twice, because Reddit posters often put their main question right in the title. Each post received one primary code, and I shuffled the row order instead of sorting 1 to 5 when preparing the shared English spreadsheet."
+        },
+        {
+          "type": "table",
+          "align": ["center", "left", "right", "right"],
+          "headers": ["Code", "Category", "Candidate Posts", "Share of Total (29)"],
+          "rows": [
+            ["1", "Terminology Translation", "3", "10.3%"],
+            ["2", "Academic Literature Translation", "5", "17.2%"],
+            ["3", "Original Work Translation", "12", "41.4%"],
+            ["4", "AI-generated Content Translation", "3", "10.3%"],
+            ["5", "Course Material Translation", "6", "20.7%"]
+          ],
+          "footerRow": ["—", "Total (exploratory candidate posts)", "29", "100%"],
+          "caption": "Table 2. Distribution of the 29 exploratory Reddit candidate posts across the five `AI Translation Use` categories (percentages rounded to one decimal place)."
+        },
+        {
+          "type": "text",
+          "text": "To keep the records ethical and readable for group sharing, I removed all usernames, university names, course titles, verbatim quotes, and links, paraphrasing each post in English. Table 3 shows one anonymised entry from each category:"
+        },
+        {
+          "type": "table",
+          "align": ["center", "left", "center", "left"],
+          "headers": ["Anonymous Post ID", "Title Summary (Paraphrased)", "Code", "Category"],
+          "rows": [
+            ["T18", "An international student asks AI for English equivalents", "1", "Terminology Translation"],
+            ["T08", "Translation of historical research sources raises concerns", "2", "Academic Literature Translation"],
+            ["T02", "Is translating a paper written in one's native language still original?", "3", "Original Work Translation"],
+            ["T30", "Translation student uses AI-generated passages for practice", "4", "AI-generated Content Translation"],
+            ["T32", "An instructor observes students using live lecture translation", "5", "Course Material Translation"]
+          ],
+          "caption": "Table 3. Sample of anonymised candidate entries from [Week4_AI_Translation_Dataset.xlsx](data/Week4_AI_Translation_Dataset.xlsx) (one example per code; all usernames, institutions, courses, verbatim quotes, and URLs removed)."
+        },
+        {
+          "type": "heading",
+          "text": "3. Three Tensions I Ran Into"
+        },
+        {
+          "type": "text",
+          "text": "Turning these 29 posts into a clean spreadsheet changed how I think about \"quantifying\" text.\n\nFirst, **coding into single digits strips away context, and numbers do not make the data objective.** To get the data ready for Excel, every post had to take one number from 1 to 5. In practice, posts rarely sit neatly in one box. For example, T08 describes a student using machine translation on foreign-language primary sources for a history class, then analysing them independently, while worrying this could look like AI ghostwriting. Compressing all of that into code 2 hides the worry about originality completely. Likewise, T29 describes a postgraduate who generated paragraphs with AI, rewrote them personally, and discussed cross-language conversion, which gets flattened into code 4. Worse still, T07 (a poster only *thinking* about having AI draft an essay to translate later, with no confirmed use) and T30 (an undergraduate translation student practising on AI-generated passages) both share code 4 even though their academic situations are completely different. Because 1 to 5 are nominal labels rather than a scale of severity or originality, you cannot average them, and every row still rests on my judgement call.\n\nSecond, **there are clear data gaps between what I could count and what our group actually wanted to know.** Reddit users rarely announce their degree or faculty. Several of the 29 candidate posts are instructors talking second-hand about students (T26, T27, T28, T32, T33), and some clearly involve non-humanities or technical courses, such as formula-heavy slides in T31. There is also self-selection bias: students worried about being accused of misconduct or frustrated by mistranslations (such as T02, T03, T17, and T25) have strong reasons to post on Reddit, while students who use translation tools quietly without trouble stay invisible. That is why having 12 posts in Code 3 does not prove \"Original Work Translation\" is the most common practice among Arts and Humanities students. Even more directly, my five codes measure *what* is being translated, not *how* students judge the boundary of originality. As D'Ignazio and Klein (2020, p. 97) argue, \"what gets counted counts\" — once the spreadsheet records translation type, the deeper question about perceived originality drops out of sight.\n\nThird, **anonymising public posts comes with a real trade-off.** Even when Reddit threads are publicly visible, gathering posts where students admit to using AI or worry about integrity carries real risk if those people can be traced back to a course or university. Following the workshop ethics discussion, I stripped out all identifying details and stored the original URLs in a separate private checking file that will not be published on this portfolio site. Yet removing course names and institutional clues also makes it much harder to verify whether a poster is actually in an Arts and Humanities programme. Protecting privacy meant giving up part of the context I needed to check my sample.\n\nOverall, this week showed me that an Excel table of numbers is never a neutral mirror of reality. Before a single chart is made next week, choices about what counts as a category, which voices appear on Reddit, and what gets left out during anonymisation have already shaped what the dataset can and cannot say."
+        },
+        {
+          "type": "heading",
+          "text": "References"
+        },
+        {
+          "type": "references",
+          "items": [
+            {
+              "before": "Crawford, K. 2021. Data. In: ",
+              "italic": "The Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence",
+              "after": ". New Haven: Yale University Press, pp. 89–122."
+            },
+            {
+              "before": "D'Ignazio, C. and Klein, L.F. 2020. What Gets Counted Counts. In: ",
+              "italic": "Data Feminism",
+              "after": ". Cambridge, MA: MIT Press, pp. 97–123."
+            },
+            {
+              "before": "Gitelman, L. and Jackson, V. 2013. Introduction. In: Gitelman, L. ed. ",
+              "italic": "\"Raw Data\" Is an Oxymoron",
+              "after": ". Cambridge, MA: MIT Press, pp. 1–14."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week-06",
+      "title": "Exploring How Platforms Profile Us and Testing Sumpter's Matrix",
+      "week": 6,
+      "date": "",
+      "defaultCover": "assets/cover-prism.png",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This week's workshop focused on how digital platforms construct our \"algorithmic identity\" (Cheney-Lippold, 2017) through everyday data traces. Gillespie (2014, pp. 167–168) describes algorithms as encoded procedures that turn input data into selected outputs based on specified rules. To see how this works in practice rather than just reading about it, I worked through three parts in and after class: looking at what input data platforms collect, checking the advertising profiles they generate as outputs, and trying out Sumpter's (2018) manual classification experiment on 32 of my Douyin friends."
+        },
+        {
+          "type": "heading",
+          "text": "1. Inputs and Outputs: Comparing Google, Douyin, and Xiaohongshu"
+        },
+        {
+          "type": "text",
+          "text": "I started by checking my Google \"My Ad Centre\" (Figure 1), because I almost never post anything there. Before coming abroad, I rarely used Chrome or overseas social platforms, and I have never posted anything on any Google service. Most of my Google activity has simply been watching videos on YouTube."
+        },
+        {
+          "type": "image",
+          "src": "assets/week6/fig1_google_my_ad_centre.jpg",
+          "name": "fig1_google_my_ad_centre.jpg",
+          "alt": "Google My Ad Centre screenshot",
+          "variant": "centered",
+          "caption": "Figure 1. Screenshot of the author's Google \"My Ad Centre\" account settings, captured directly from Google's official English interface."
+        },
+        {
+          "type": "text",
+          "text": "Even with zero public posts, Google had built a fairly detailed profile of me. At the top, the page announces \"Your ads, your choice\", with \"Personalised ads\" switched on. Under \"Your Google Account info\", it lists basic demographic categories (\"Gender: Male\", \"Age: 18–24 years\", \"Language: 2 languages\"). More surprisingly, under \"Categories used to show you ads\", all of the following labels are active (\"On\"):"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Relationships: In a relationship",
+            "Education: Attending college",
+            "Industry: Finance",
+            "Employer Size: Very large employer (displayed on screen as \"Very large emplo...\")",
+            "Home: Renters"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Several of these labels do not match my actual life. I am not in a relationship, I do not work in finance, and I am not employed by a very large company. Looking further down under \"Activity used to personalise ads\", three tracking toggles are on (\"Activity on sites and apps\", \"YouTube History\", and \"Areas where you've used Google\"), while only \"Wallet and payments info and activity\" is off. Since I hardly use Chrome, my YouTube watch history and general location data are probably the main reason for these guesses, though the page gives me no way to tell which video or search triggered which label.\n\nThis mismatch made Cheney-Lippold's (2017) idea of algorithmic identity much easier to grasp. As he explains, platforms do not try to understand who we really are in our offline lives. Instead, they group us into statistical \"measurable types\" built for ad targeting. To Google's system, \"Finance\" or \"In a relationship\" is just an ad category that statistically matches my browsing behaviour, and those categories can shift whenever new data comes in. The interface also hides the process itself: I can see the final labels and turn them off one by one, but I cannot see how the algorithm weighted my watch history to arrive at them.\n\nTo compare this with platforms I actually use every day, I checked the ad settings on Douyin and Xiaohongshu (RedNote). Because Douyin cannot be switched to a functional English interface, Figure 2 keeps the original Chinese screenshot on the left alongside a full British English translation on the right."
+        },
+        {
+          "type": "douyin-translation",
+          "src": "assets/week6/fig2_douyin_ad_settings_zh.jpg",
+          "alt": "Original Chinese screenshot of Douyin's Understand and Manage Ad Recommendations settings page",
+          "heading": "Faithful British English Translation of Douyin Interface",
+          "topMeta": [
+            {
+              "label": "Page Title:",
+              "value": "Understand and Manage Ad Recommendations"
+            },
+            {
+              "label": "Top Toggle (partially visible):",
+              "value": "Display programmatic ads —",
+              "em": "On"
+            }
+          ],
+          "sectionHeading": "Personalised Ads",
+          "paragraphs": [
+            "\"To make advertisements useful information for you, we provide you with personalised ad recommendation services. If you are not interested in a particular category of advertisements while using the app, you may choose to turn off the ad categories you are not interested in below. Turning them off will not change the number of advertisements you see.\"",
+            "\"After you choose to turn off a category of advertisements you are not interested in, we will endeavour to avoid showing you advertisements of this kind and continue to improve our ad recommendation mechanism to provide you with more suitable advertising information services.\""
+          ],
+          "listHeading": "Ad Categories (all active; each displays a × dismiss icon):",
+          "categories": [
+            "Real estate",
+            "Finance",
+            "E-commerce",
+            "Education and training",
+            "Travel, transport and accommodation",
+            "Lifestyle services",
+            "Home renovation",
+            "Franchising and business partnerships",
+            "Automotive",
+            "Gaming",
+            "Utility software",
+            "Healthcare",
+            "Business services"
+          ],
+          "bottomMeta": [
+            {
+              "label": "Sub-page Link:",
+              "value": "View turned-off categories: 0"
+            },
+            {
+              "label": "Bottom Toggle:",
+              "value": "Display personalised ads —",
+              "em": "On"
+            }
+          ],
+          "caption": "Figure 2. Douyin's ad management interface (\"Understand and Manage Ad Recommendations\"). The left column preserves the original Chinese screenshot unmodified because Douyin cannot be switched to a functional English interface. The right column (stacked below on mobile screens) provides a complete, faithful British English translation prepared by the author; the English text is a translation of the original Chinese interface rather than an official English interface of the platform."
+        },
+        {
+          "type": "text",
+          "text": "Compared with Google, Douyin shows a very different kind of \"output\". It does not display any guesses about my age, gender, relationship status, or employer size. Instead, it lists 13 broad advertising industries and lets me tap × to turn off categories I do not want to see, while clearly warning that turning them off will not reduce the number of ads shown. Xiaohongshu goes a step further in hiding its profiling output. As shown in Figure 3, its official English settings only offer three on/off switches: \"Enable personalization\", \"Enable ad personalization\" (Figure 3a), and \"Programmatic ad recommendations\" (Figure 3b), with no list of inferred traits or ad categories at all."
+        },
+        {
+          "type": "image-pair",
+          "items": [
+            {
+              "label": "Figure 3a: Personalization Settings",
+              "src": "assets/week6/fig3a_xiaohongshu_personalization.png",
+              "alt": "Xiaohongshu Personalization settings"
+            },
+            {
+              "label": "Figure 3b: Programmatic Ads Settings",
+              "src": "assets/week6/fig3b_xiaohongshu_programmatic_ads.png",
+              "alt": "Xiaohongshu Programmatic ads settings"
+            }
+          ],
+          "caption": "Figure 3. Xiaohongshu's official English settings for (a) \"Personalization\" and (b) \"Programmatic ads\". Both screens provide binary toggles without displaying any inferred user traits or advertising categories."
+        },
+        {
+          "type": "text",
+          "text": "Looking at all three platforms together, the main challenge of accessing and understanding this data is that users only see what each company chooses to show on the surface. Xiaohongshu gives only binary switches; Douyin gives broad industry labels; Google shows personal demographic guesses, yet gives zero explanation of the data rules or weights behind them. Even when platforms offer ad-preference menus, the actual sorting process is still hidden from users."
+        },
+        {
+          "type": "heading",
+          "text": "2. Testing Sumpter's Method: Classifying 32 Douyin Friends"
+        },
+        {
+          "type": "text",
+          "text": "For the third task, I followed Sumpter's (2018, Chapter 3) experiment to see what happens when we try to classify people ourselves using public posts. I selected 32 of my Douyin friends (anonymised as F01 to F32) and manually coded their 15 most recent public posts into Sumpter's 13 categories, producing 480 entries in total (Figure 4). Because each post could only be placed in one category, I gave each post 1 point in its assigned column."
+        },
+        {
+          "type": "image",
+          "src": "assets/week6/fig4_sumpter_matrix_32x13.png",
+          "name": "fig4_sumpter_matrix_32x13.png",
+          "alt": "Sumpter 32x13 spreadsheet matrix",
+          "variant": "wide",
+          "caption": "Figure 4. Completed 32 × 13 classification spreadsheet coding the 15 most recent public posts of 32 anonymised Douyin friends (F01–F32; 480 posts in total) using Sumpter's (2018) categories."
+        },
+        {
+          "type": "text",
+          "text": "The table below summarises the total post counts and shares across all 13 categories:"
+        },
+        {
+          "type": "table",
+          "headers": ["Category", "Post Count", "Share of Total (480)"],
+          "rows": [
+            ["Lifestyle", "148", "30.8%"],
+            ["Outdoors", "96", "20.0%"],
+            ["Music/Sport/Film", "94", "19.6%"],
+            ["Thoughts/Reflections", "35", "7.3%"],
+            ["Friends", "34", "7.1%"],
+            ["Jokes/Memes", "23", "4.8%"],
+            ["Animals", "22", "4.6%"],
+            ["Local Events", "12", "2.5%"],
+            ["Family/Partner", "9", "1.9%"],
+            ["Work", "3", "0.6%"],
+            ["Product/Advertising", "3", "0.6%"],
+            ["Activism", "1", "0.2%"],
+            ["Politics/News", "0", "0.0%"]
+          ],
+          "footerRow": ["Total", "480", "100.0%"]
+        },
+        {
+          "type": "text",
+          "text": "Doing this manual scraping by hand was much harder and more subjective than I expected. The hardest part was the rule that every post can only go into one category. For instance, one friend posted a photo of yellowing sycamore leaves with a short caption reading \"Another autumn\" (\"又是一年秋\"). That single post could easily fit \"Outdoors\" (trees outside), \"Lifestyle\" (casual daily snapshot), or \"Thoughts/Reflections\" (the seasonal mood in the caption). I eventually placed it under \"Thoughts/Reflections\", which ended up with 35 posts (7.3%), yet someone else coding the same clip could easily pick another column.\n\nLooking at the overall distribution, the numbers also show how unevenly Sumpter's 13 categories fit Douyin:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "lead": "Heavy clustering in three columns:",
+              "text": "\"Lifestyle\" (148 posts, 30.8%), \"Outdoors\" (96 posts, 20.0%), and \"Music/Sport/Film\" (94 posts, 19.6%) account for 338 of the 480 posts, or 70.4% of the whole dataset. \"Lifestyle\" became a general group for daily clips, check-ins, outfit-change videos, and trending templates. For example, F05 had 12 posts in this column and F02 had 11. Meanwhile, \"Music/Sport/Film\" was heavily concentrated among just a few people: F13 had 14 posts, F03 had 11, and F10 and F21 had 10 each, meaning four friends alone produced 45 of the 94 posts in that category."
+            },
+            {
+              "lead": "Nearly empty columns:",
+              "text": "At the other end, \"Politics/News\" had 0 posts, \"Activism\" had 1, \"Work\" and \"Product/Advertising\" had 3 each, and \"Family/Partner\" had 9. Together, five of the 13 categories contained only 16 posts (3.3%)."
+            },
+            {
+              "lead": "Short-term distortion from the 15-post window:",
+              "text": "Sumpter (2018) suggests that 15 posts can give a surprisingly clear picture of someone's life, but my spreadsheet shows how easily a short window can be affected by short-term events. F19 (9 posts), F28 (8 posts), and F04 (7 posts) all scored very high in \"Outdoors\". In real life, I know that F04 and F19 rarely go out; they simply happened to post several clips during a single recent trip. Looking only at the spreadsheet makes them look like people who love outdoor activities."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Do these categories accurately reflect my friends' identities? In my view, not really. First, Sumpter built this 13-category list around his own Facebook friends — mostly middle-aged peers in Sweden and the UK — so moving it onto young Chinese Douyin users makes many everyday short-video formats hard to place, while leaving five columns almost empty. Second, just like my zero-post Google account showed, what platforms actually use to profile us is mostly passive data (what we watch, how long we stay on a video, and what we search for), not only what we choose to share publicly. Most of my friends spend far more time scrolling Douyin than uploading videos. Counting 15 public posts only gives a basic picture of what someone chooses to share publicly, and it misses both their offline context and the hidden behavioural data that real platform algorithms rely on."
+        },
+        {
+          "type": "heading",
+          "text": "References"
+        },
+        {
+          "type": "references",
+          "items": [
+            {
+              "before": "Cheney-Lippold, J. 2017. ",
+              "italic": "We Are Data: Algorithms and the Making of Our Digital Selves",
+              "after": ". New York: NYU Press."
+            },
+            {
+              "before": "Gillespie, T. 2014. The Relevance of Algorithms. In: Gillespie, T., Boczkowski, P.J. and Foot, K.A. eds. ",
+              "italic": "Media Technologies: Essays on Communication, Materiality, and Society",
+              "after": ". Cambridge, MA: MIT Press, pp. 167–193."
+            },
+            {
+              "before": "Sumpter, D. 2018. ",
+              "italic": "Outnumbered: From Facebook and Google to Fake News and Filter-Bubbles – The Algorithms That Control Our Lives",
+              "after": ". London: Bloomsbury."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
